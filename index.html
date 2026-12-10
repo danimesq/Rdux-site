@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5d85c">
+  <meta name="description" content="Rdux is an ethical, AI-accelerated RedoxOS fork focused on precise terminology, careful engineering, and independent development.">
+  <title>Rdux OS · Keep building, keep questioning</title>
+  <style>
+    :root {
+      --paper: #fff9e9;
+      --paper-deep: #f4ecd7;
+      --ink: #29251d;
+      --muted: #716957;
+      --line: #e4d8b9;
+      --yellow: #f5d85c;
+      --yellow-light: #fff0a8;
+      --orange: #e96b35;
+      --orange-dark: #b94720;
+      --orange-soft: #fbe3d4;
+      --white: #fffdf6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --width: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background-color: var(--paper);
+      background-image: radial-gradient(#d9cda9 0.55px, transparent 0.55px);
+      background-size: 9px 9px; font-family: var(--sans); line-height: 1.65;
+    }
+    a { color: var(--orange-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #7f3219; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(255,249,233,.92); }
+    .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 21px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; background: var(--yellow); border: 1px solid var(--ink); border-radius: 13px 13px 13px 4px; transform: rotate(-4deg); }
+    .brand-mark svg { width: 27px; height: 27px; }
+    nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--orange-dark); }
+    .hero { position: relative; overflow: hidden; padding: 106px 0 88px; border-bottom: 1px solid var(--line); }
+    .hero:after { content: ""; position: absolute; width: 420px; height: 420px; right: -100px; top: 30px; border-radius: 50%; background: var(--yellow); opacity: .58; z-index: -1; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 60px; align-items: center; }
+    .eyebrow { color: var(--orange-dark); text-transform: uppercase; letter-spacing: .17em; font-size: 10px; font-weight: 850; }
+    h1,h2,h3 { font-family: var(--serif); font-weight: 500; }
+    h1 { max-width: 760px; margin: 18px 0 24px; font-size: clamp(54px, 8vw, 100px); line-height: .94; letter-spacing: -.065em; }
+    h1 span { color: var(--orange); font-style: italic; }
+    .lede { max-width: 700px; font-family: var(--serif); font-size: clamp(20px, 2.5vw, 27px); line-height: 1.45; color: #514a3b; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 7px 7px 7px 2px; background: var(--yellow); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 850; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+    .button:hover { color: var(--ink); transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+    .button.secondary { background: var(--white); }
+    .crab-card { position: relative; padding: 24px; background: var(--orange); border: 1px solid var(--ink); border-radius: 48% 48% 16px 16px; box-shadow: 7px 7px 0 var(--ink); transform: rotate(3deg); }
+    .crab-card svg { display: block; width: 100%; height: auto; }
+    .crab-caption { text-align: center; margin-top: 12px; color: #fff7e6; font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .16em; }
+    .hero-meta { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 45px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .hero-meta strong { display: block; margin-top: 5px; color: var(--ink); font-size: 12px; letter-spacing: 0; text-transform: none; }
+    .status { display: inline-block; padding: 4px 8px; border: 1px solid var(--orange); border-radius: 3px; color: var(--orange-dark); background: var(--orange-soft); }
+    .ticker { background: var(--yellow); border-bottom: 1px solid var(--ink); border-top: 1px solid var(--ink); overflow: hidden; }
+    .ticker-inner { padding: 10px 0; white-space: nowrap; font-size: 10px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .ticker span { color: var(--orange-dark); padding: 0 16px; }
+    main { padding: 78px 0 100px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; padding-bottom: 74px; border-bottom: 1px solid var(--line); }
+    h2 { margin: 10px 0 18px; font-size: clamp(34px, 4vw, 52px); line-height: 1.08; letter-spacing: -.04em; }
+    h3 { margin: 0 0 9px; font-size: 25px; line-height: 1.15; }
+    p { margin: 0 0 17px; }
+    .lead-quote { padding: 23px 25px; background: var(--yellow-light); border-left: 4px solid var(--orange); font-family: var(--serif); font-size: 22px; line-height: 1.45; }
+    .section { padding: 70px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 25px; }
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-head p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 23px; background: rgba(255,253,246,.82); border: 1px solid var(--line); border-radius: 10px 10px 10px 3px; }
+    .card .number { color: var(--orange); font: 800 11px var(--mono); letter-spacing: .08em; margin-bottom: 18px; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .terminology { overflow-x: auto; border: 1px solid var(--ink); border-radius: 9px; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 13px; }
+    th,td { padding: 14px 17px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--yellow); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    code { font-family: var(--mono); font-size: .9em; padding: 2px 5px; background: #f3ead4; border-radius: 3px; }
+    .code-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: start; margin-top: 24px; }
+    pre { margin: 0; padding: 22px; overflow-x: auto; color: #fff4dc; background: #302a21; border: 1px solid var(--ink); border-radius: 8px; font: 12px/1.8 var(--mono); }
+    .callout { margin-top: 26px; padding: 19px 22px; background: var(--orange-soft); border: 1px solid #eab99e; border-radius: 8px; font-size: 13px; }
+    .callout strong { color: var(--orange-dark); }
+    .scope-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .scope-item { padding: 14px; border: 1px solid var(--line); background: rgba(255,253,246,.7); border-radius: 7px; font-size: 12px; font-weight: 750; }
+    .scope-item small { display: block; margin-top: 4px; color: var(--muted); font-weight: 450; }
+    .roadmap { list-style: none; margin: 0; padding: 0; counter-reset: road; }
+    .roadmap li { counter-increment: road; display: grid; grid-template-columns: 52px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .roadmap li:before { content: "0" counter(road); color: var(--orange); font: 850 13px var(--mono); padding-top: 5px; }
+    .roadmap strong { display: block; margin-bottom: 4px; }
+    .roadmap p { color: var(--muted); font-size: 13px; margin: 0; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .split article { padding: 25px; border: 1px solid var(--line); background: rgba(255,253,246,.8); border-radius: 9px; }
+    .split article:first-child { border-top: 5px solid var(--yellow); }
+    .split article:last-child { border-top: 5px solid var(--orange); }
+    .split ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); font-size: 13px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a { display: inline-flex; padding: 10px 13px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; font-size: 12px; font-weight: 750; text-decoration: none; }
+    footer { padding: 30px 0 44px; background: var(--paper-deep); border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .hero-grid,.intro-grid,.code-layout { grid-template-columns: 1fr; }
+      .crab-card { width: min(240px, 75%); margin: 12px auto 0; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .scope-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 76px 0 65px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 17px 0; gap: 12px; }
+      nav { gap: 13px; }
+      .hero { padding: 60px 0 52px; }
+      .hero:after { width: 280px; height: 280px; right: -130px; top: 260px; }
+      .hero-meta { gap: 17px; }
+      main { padding-top: 54px; }
+      .intro-grid { gap: 25px; padding-bottom: 52px; }
+      .section { padding: 54px 0; }
+      .cards,.split { grid-template-columns: 1fr; }
+      .scope-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="Rdux home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 25 8 15M17 34 5 34M19 43 8 53M45 25 56 15M47 34 59 34M45 43 56 53" stroke="#29251d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M17 29c0-12 7-20 15-20s15 8 15 20v10c0 10-7 17-15 17s-15-7-15-17V29Z" fill="#E96B35" stroke="#29251d" stroke-width="3"/>
+            <path d="M24 23v-8m16 8v-8" stroke="#29251d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="26" cy="31" r="3" fill="#fff9e9"/><circle cx="38" cy="31" r="3" fill="#fff9e9"/>
+            <path d="M27 43q5 4 10 0" stroke="#29251d" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Rdux
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#why">Why Rdux</a>
+        <a href="#language">Terminology</a>
+        <a href="#audit">Audit</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#repositories">Repositories</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">An independent RedoxOS fork · Ethical by design, accelerated by tools</div>
+        <h1>Keep building.<br><span>Keep questioning.</span></h1>
+        <p class="lede">Rdux is an ethical and AI-accelerated fork of RedoxOS. A place to improve the operating system, its language, and its engineering practices, even when an upstream decision says “not now” or “no”.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/danimesq/Rdux-meta">Explore the plan ↗</a>
+          <a class="button secondary" href="https://github.com/danimesq/redox">Explore the Redox fork ↗</a>
+        </div>
+        <div class="hero-meta">
+          <div>Project status<strong><span class="status">Planning and development</span></strong></div>
+          <div>Foundation<strong>RedoxOS · Rust</strong></div>
+          <div>Approach<strong>Human-reviewed AI acceleration</strong></div>
+        </div>
+      </div>
+      <div class="crab-card" aria-label="Rdux orange crab mascot illustration">
+        <svg viewBox="0 0 240 210" role="img" aria-labelledby="crab-title">
+          <title id="crab-title">A cheerful orange crab mascot</title>
+          <g stroke="#29251d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M65 108 28 80 14 48M175 108l37-28 14-32" fill="none"/>
+            <path d="M26 48c-10-12-8-26 3-29 12-3 18 8 13 20M214 48c10-12 8-26-3-29-12-3-18 8-13 20" fill="#F5D85C"/>
+            <path d="m63 139-37 23-10 25M177 139l37 23 10 25M82 153l-21 35M158 153l21 35" fill="none"/>
+            <path d="M58 91c0-34 27-58 62-58s62 24 62 58v43c0 31-27 48-62 48s-62-17-62-48V91Z" fill="#E96B35"/>
+            <path d="M91 51 85 25M149 51l6-26" fill="none"/>
+            <circle cx="96" cy="98" r="7" fill="#FFF9E9"/>
+            <circle cx="144" cy="98" r="7" fill="#FFF9E9"/>
+            <path d="M99 128q21 19 42 0" fill="none"/>
+          </g>
+          <path d="M104 29c-4-13 0-20 7-20m25 20c4-13 0-20-7-20" stroke="#29251d" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="111" cy="9" r="4" fill="#29251d"/><circle cx="129" cy="9" r="4" fill="#29251d"/>
+        </svg>
+        <div class="crab-caption">Small crab. Big systems energy.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker"><div class="wrap ticker-inner">Ethical terminology <span>✳</span> Precise engineering <span>✳</span> Independent development <span>✳</span> Human accountability <span>✳</span> Better tools for everyone</div></div>
+
+  <main class="wrap">
+    <section class="intro-grid" id="why">
+      <div>
+        <div class="eyebrow">01 / Why Rdux exists</div>
+        <h2>A fork should be more than a backup plan.</h2>
+      </div>
+      <div>
+        <p>Upstream projects are essential. They bring shared maintenance, review, and coordination. But consensus can fail, priorities can differ, and an ethically motivated change can be rejected or indefinitely postponed. A healthy ecosystem needs room for independent work to continue.</p>
+        <p>Rdux intends to offer that room: a maintained alternative where ethical improvements can be adopted without waiting for upstream approval, and where technical work can grow into a credible ecosystem of its own.</p>
+        <div class="lead-quote">The goal is not to make upstream accept every patch. It is to make sure “no” does not mean the work has nowhere else to go.</div>
+      </div>
+    </section>
+
+    <section class="section" id="language">
+      <div class="section-head">
+        <div class="eyebrow">02 / Ethical terminology, technical precision</div>
+        <h2>Change the terminology, not the hardware semantics.</h2>
+        <p>Rdux aims to remove the terms <code>master</code> and <code>slave</code> from its own kernel and related project vocabulary. The replacement must describe what the code actually does. This is not a blind search-and-replace exercise.</p>
+      </div>
+      <div class="terminology">
+        <table>
+          <thead><tr><th>Legacy terminology</th><th>Rdux terminology</th><th>What it describes</th></tr></thead>
+          <tbody>
+            <tr><td><code>master</code></td><td><code>device0</code></td><td>First selectable device on an IDE channel</td></tr>
+            <tr><td><code>slave</code></td><td><code>device1</code></td><td>Second selectable device on an IDE channel</td></tr>
+            <tr><td><code>primary</code></td><td><code>channel0</code></td><td>First IDE channel</td></tr>
+            <tr><td><code>secondary</code></td><td><code>channel1</code></td><td>Second IDE channel</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-layout">
+        <div>
+          <h3>Names that explain the structure.</h3>
+          <p>The preferred IDE/PATA vocabulary uses numbered channels and numbered device positions. It is short enough for code, logs, documentation, and debugging output.</p>
+          <p>Other subsystems need their own analysis. Terms such as <code>host</code>, <code>controller</code>, <code>initiator</code>, <code>target</code>, <code>leader</code>, or <code>follower</code> are appropriate only when they accurately describe the actual protocol or relationship.</p>
+        </div>
+        <pre>IDE controller
+├── channel0
+│   ├── device0
+│   └── device1
+└── channel1
+    ├── device0
+    └── device1</pre>
+      </div>
+      <div class="callout"><strong>Compatibility is non-negotiable.</strong> These are Rdux-facing names. The implementation must preserve ATA protocol requirements, register layouts, device-selection bits, numeric values, and hardware behavior. Compatibility aliases may exist during migration, with a documented deprecation path.</div>
+    </section>
+
+    <section class="section" id="audit">
+      <div class="section-head">
+        <div class="eyebrow">03 / Beyond two words</div>
+        <h2>An ecosystem-wide terminology audit.</h2>
+        <p><code>master</code> and <code>slave</code> are explicit targets, not an exhaustive blacklist. Other language may be outdated, harmful, ambiguous, or technically inaccurate. Every match needs context and a reasoned replacement.</p>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-item">Kernel source<small>Identifiers, comments, messages</small></div>
+        <div class="scope-item">Bootloader<small>Early boot and hardware paths</small></div>
+        <div class="scope-item">Drivers<small>Device names and abstractions</small></div>
+        <div class="scope-item">Documentation<small>Guides, diagrams, examples</small></div>
+        <div class="scope-item">Tests<small>Fixtures, snapshots, test names</small></div>
+        <div class="scope-item">Build & CI<small>Scripts, workflows, configs</small></div>
+        <div class="scope-item">Generated code<small>Templates and vendored sources</small></div>
+        <div class="scope-item">Repository metadata<small>Branches, labels, automation</small></div>
+      </div>
+      <div class="callout">The audit records repository, file, line, context, proposed replacement, and rationale. A search with zero matches is not proof that the entire repository or its history is clean. Vendored code must be handled with provenance and license obligations in mind.</div>
+    </section>
+
+    <section class="section" id="independence">
+      <div class="section-head">
+        <div class="eyebrow">04 / Independence without isolation</div>
+        <h2>Offer upstream the patch. Keep the fork alive.</h2>
+      </div>
+      <div class="split">
+        <article>
+          <h3>Human improvements</h3>
+          <p>Ethical changes should be proposed upstream first when appropriate, with small, reviewable patches and clear technical reasoning.</p>
+          <ul>
+            <li>Invite upstream review and adoption.</li>
+            <li>Respect maintainers' right to decide.</li>
+            <li>Keep the improvement in Rdux if it is declined or deprioritized.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Technological improvements</h3>
+          <p>New features, optimizations, and engineering work should be able to strengthen the independent fork instead of automatically becoming a free one-way transfer to an upstream that rejected its human choices.</p>
+          <ul>
+            <li>Build and ship improvements in the fork.</li>
+            <li>Use Delayed OpenSource as a possible release strategy where suitable.</li>
+            <li>Respect applicable licenses and disclose source under the declared terms.</li>
+          </ul>
+        </article>
+      </div>
+      <p style="margin-top:22px;color:var(--muted);font-size:13px">A delayed-source strategy can create a temporary development lead, not an exclusive right. Distributed binaries can be reverse-engineered, behavior can be independently reimplemented, and licenses still apply. Rdux should make those limits explicit rather than promise an impossible moat.</p>
+    </section>
+
+    <section class="section" id="acceleration">
+      <div class="section-head">
+        <div class="eyebrow">05 / AI-accelerated development</div>
+        <h2>More leverage for small, independent teams.</h2>
+        <p>AI coding tools can help a small fork explore designs, implement features, write tests and documentation, review patches, and iterate faster. The point is not to replace engineering judgment. It is to make capable development less dependent on the size of an organization.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="number">01 / EXPLORE</div><h3>Try more ideas</h3><p>Prototype alternatives, investigate unfamiliar subsystems, and turn design questions into testable experiments.</p></article>
+        <article class="card"><div class="number">02 / IMPLEMENT</div><h3>Build with focus</h3><p>Use agents for bounded coding tasks, migrations, documentation, test scaffolding, and repetitive maintenance.</p></article>
+        <article class="card"><div class="number">03 / VERIFY</div><h3>Keep humans accountable</h3><p>Review every meaningful change, check provenance and licenses, run tests, scrutinize security, and ensure maintainers can explain the result.</p></article>
+      </div>
+      <div class="callout"><strong>Acceleration is not a quality guarantee.</strong> AI-generated changes can be wrong, insecure, unlicensed, or difficult to maintain. Human ownership, review, testing, and security scrutiny remain required.</div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-head">
+        <div class="eyebrow">06 / Development direction</div>
+        <h2>A roadmap that earns its checkmarks.</h2>
+        <p>The following is a direction for the project, not a claim that these capabilities are already complete. Progress should be documented in the relevant repositories with testable evidence.</p>
+      </div>
+      <ol class="roadmap">
+        <li><div><strong>Establish the fork and its upstream relationship</strong><p>Keep the Redox lineage understandable, track upstream changes, document intentional divergences, and define how patches are proposed upstream.</p></div></li>
+        <li><div><strong>Complete the terminology audit</strong><p>Review kernel, bootloader, drivers, documentation, tests, CI, generated files, repository metadata, and related Redox-derived repositories. Replace terms according to their actual technical meaning.</p></div></li>
+        <li><div><strong>Preserve hardware behavior and compatibility</strong><p>Validate naming changes against protocol specifications, hardware behavior, existing configurations, and relevant test coverage.</p></div></li>
+        <li><div><strong>Expand hardware support carefully</strong><p>Prioritize practical device support such as touchscreens, Wi-Fi, and cellular modems only with identified hardware, driver paths, and reproducible test evidence.</p></div></li>
+        <li><div><strong>Strengthen build and release trust</strong><p>Work toward reproducible builds, self-hosted compilation, transparent provenance, and independently verifiable release artifacts.</p></div></li>
+        <li><div><strong>Use AI as an engineering multiplier</strong><p>Automate bounded work while retaining human review, clear contribution records, regression testing, and security accountability.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="section" id="repositories">
+      <div class="section-head">
+        <div class="eyebrow">07 / Follow the work</div>
+        <h2>Plans, code, and the wider family.</h2>
+        <p>These repositories have different roles. The meta repository holds planning documents; the code repositories are where implementation and audits must be verified.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/danimesq/Rdux-meta">Rdux-meta · planning ↗</a>
+        <a href="https://github.com/danimesq/kernel">Kernel fork ↗</a>
+        <a href="https://github.com/danimesq/bootloader">Bootloader fork ↗</a>
+        <a href="https://github.com/danimesq/redox">Redox fork ↗</a>
+        <a href="https://github.com/danimesq/DelayedOpenSource">Delayed OpenSource ↗</a>
+        <a href="https://github.com/redox-os">RedoxOS upstream ↗</a>
+      </div>
+      <div class="callout"><strong>Project status:</strong> Rdux is an independent project in planning and development. The presence of a goal on this page does not mean it has been implemented, merged upstream, or validated on physical hardware. Follow the repositories for concrete progress.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong style="color:var(--ink)">Rdux</strong> · Ethical fork, independent engineering.</div>
+      <div>Built on paper, powered by curiosity. <a href="https://github.com/danimesq/Rdux-site">Website source ↗</a></div>
+    </div>
+  </footer>
+</body>
+</html>
